@@ -361,3 +361,41 @@ def run_scenario(scenario: str, seed: int = 0,
 def run_all(seed: int = 0, steps: int = _NOMINAL_STEPS) -> dict:
     """Score all policies on all scenarios. Returns {scenario: {policy: Metrics}}."""
     return {s: run_scenario(s, seed=seed, steps=steps) for s in SCENARIOS}
+
+
+def run_benchmark(seeds=(1, 2, 3, 4, 5)) -> dict:
+    """Aggregate metrics over seeds. JSON-serialisable; bench entry point."""
+    out = {"seeds": list(seeds), "scenarios": {}}
+    for scenario in SCENARIOS:
+        per_policy = {}
+        runs = [run_scenario(scenario, seed=s) for s in seeds]
+        for policy in POLICIES:
+            ms = [r[policy] for r in runs]
+            def mean(attr):
+                vals = [getattr(m, attr) for m in ms if getattr(m, attr) is not None]
+                return round(sum(vals) / len(vals), 4) if vals else None
+            per_policy[policy] = {
+                "brier": mean("brier"), "rmse": mean("rmse"),
+                "skill_vs_persistence": mean("skill_vs_persistence"),
+                "detection_rate": mean("detection_rate"),
+                "false_alarm_rate": mean("false_alarm_rate"),
+                "lead_time": mean("lead_time"),
+                "missed_storms": mean("missed_storms"),
+                "storm_events": mean("storm_events"), "alarms": mean("alarms"),
+            }
+        out["scenarios"][scenario] = per_policy
+    return out
+
+
+def run_demo() -> str:
+    """Small human-readable summary for the CLI demo command."""
+    bench = run_benchmark(seeds=(42,))
+    lines = ["Barometer Protocol demo (seed 42, Brier score, lower is better)"]
+    for scenario, policies in bench["scenarios"].items():
+        row = "  ".join(f"{p}={m['brier']:.3f}" for p, m in policies.items())
+        lines.append(f"{scenario:15s} {row}")
+    return "\n".join(lines)
+
+
+def run_simulation() -> str:
+    return run_demo()
