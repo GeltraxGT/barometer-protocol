@@ -1,0 +1,353 @@
+{
+  "scenarios": {
+    "abrupt_storm": {
+      "absolute": {
+        "alarms": 77.6,
+        "brier": 0.2423,
+        "detection_rate": 0.6054,
+        "false_alarm_rate": 0.219,
+        "lead_time": null,
+        "missed_storms": 2.0,
+        "rmse": 0.4922,
+        "skill_vs_persistence": -0.3542,
+        "storm_events": 2.0
+      },
+      "combined": {
+        "alarms": 45.2,
+        "brier": 0.1332,
+        "detection_rate": 0.5754,
+        "false_alarm_rate": 0.0151,
+        "lead_time": 1.0,
+        "missed_storms": 1.8,
+        "rmse": 0.3649,
+        "skill_vs_persistence": 0.2553,
+        "storm_events": 2.0
+      },
+      "oracle": {
+        "alarms": 61.2,
+        "brier": 0.0822,
+        "detection_rate": 0.7906,
+        "false_alarm_rate": 0.0136,
+        "lead_time": 4.2,
+        "missed_storms": 0.0,
+        "rmse": 0.2866,
+        "skill_vs_persistence": 0.5408,
+        "storm_events": 2.0
+      },
+      "persistence": {
+        "alarms": 50.6,
+        "brier": 0.1789,
+        "detection_rate": 0.4922,
+        "false_alarm_rate": 0.0925,
+        "lead_time": null,
+        "missed_storms": 2.0,
+        "rmse": 0.4229,
+        "skill_vs_persistence": 0.0,
+        "storm_events": 2.0
+      },
+      "tendency": {
+        "alarms": 30.2,
+        "brier": 0.1435,
+        "detection_rate": 0.4059,
+        "false_alarm_rate": 0.0,
+        "lead_time": 1.9,
+        "missed_storms": 0.2,
+        "rmse": 0.3781,
+        "skill_vs_persistence": 0.198,
+        "storm_events": 2.0
+      }
+    },
+    "false_alarm": {
+      "absolute": {
+        "alarms": 71.8,
+        "brier": 0.2717,
+        "detection_rate": null,
+        "false_alarm_rate": 0.3234,
+        "lead_time": null,
+        "missed_storms": 0.0,
+        "rmse": 0.5211,
+        "skill_vs_persistence": -1.9956,
+        "storm_events": 0.0
+      },
+      "combined": {
+        "alarms": 50.0,
+        "brier": 0.1527,
+        "detection_rate": null,
+        "false_alarm_rate": 0.2252,
+        "lead_time": null,
+        "missed_storms": 0.0,
+        "rmse": 0.3908,
+        "skill_vs_persistence": -0.6875,
+        "storm_events": 0.0
+      },
+      "oracle": {
+        "alarms": 51.4,
+        "brier": 0.0994,
+        "detection_rate": null,
+        "false_alarm_rate": 0.2315,
+        "lead_time": null,
+        "missed_storms": 0.0,
+        "rmse": 0.3151,
+        "skill_vs_persistence": -0.0946,
+        "storm_events": 0.0
+      },
+      "persistence": {
+        "alarms": 32.8,
+        "brier": 0.0908,
+        "detection_rate": null,
+        "false_alarm_rate": 0.1477,
+        "lead_time": null,
+        "missed_storms": 0.0,
+        "rmse": 0.3012,
+        "skill_vs_persistence": 0.0,
+        "storm_events": 0.0
+      },
+      "tendency": {
+        "alarms": 38.6,
+        "brier": 0.1404,
+        "detection_rate": null,
+        "false_alarm_rate": 0.1739,
+        "lead_time": null,
+        "missed_storms": 0.0,
+        "rmse": 0.3747,
+        "skill_vs_persistence": -0.5535,
+        "storm_events": 0.0
+      }
+    },
+    "noisy": {
+      "absolute": {
+        "alarms": 77.0,
+        "brier": 0.1808,
+        "detection_rate": 0.6954,
+        "false_alarm_rate": 0.1897,
+        "lead_time": 4.7,
+        "missed_storms": 0.2,
+        "rmse": 0.425,
+        "skill_vs_persistence": -0.1172,
+        "storm_events": 2.0
+      },
+      "combined": {
+        "alarms": 56.0,
+        "brier": 0.1265,
+        "detection_rate": 0.6041,
+        "false_alarm_rate": 0.0942,
+        "lead_time": 11.0,
+        "missed_storms": 0.0,
+        "rmse": 0.3554,
+        "skill_vs_persistence": 0.2186,
+        "storm_events": 2.0
+      },
+      "oracle": {
+        "alarms": 88.0,
+        "brier": 0.0555,
+        "detection_rate": 1.0,
+        "false_alarm_rate": 0.1245,
+        "lead_time": 12.0,
+        "missed_storms": 0.0,
+        "rmse": 0.2355,
+        "skill_vs_persistence": 0.657,
+        "storm_events": 2.0
+      },
+      "persistence": {
+        "alarms": 44.4,
+        "brier": 0.1618,
+        "detection_rate": 0.4742,
+        "false_alarm_rate": 0.0759,
+        "lead_time": null,
+        "missed_storms": 2.0,
+        "rmse": 0.4023,
+        "skill_vs_persistence": 0.0,
+        "storm_events": 2.0
+      },
+      "tendency": {
+        "alarms": 61.4,
+        "brier": 0.1887,
+        "detection_rate": 0.5417,
+        "false_alarm_rate": 0.158,
+        "lead_time": 11.4,
+        "missed_storms": 0.0,
+        "rmse": 0.4341,
+        "skill_vs_persistence": -0.1657,
+        "storm_events": 2.0
+      }
+    },
+    "regime_shift": {
+      "absolute": {
+        "alarms": 68.2,
+        "brier": 0.1879,
+        "detection_rate": 0.6084,
+        "false_alarm_rate": 0.1831,
+        "lead_time": null,
+        "missed_storms": 2.0,
+        "rmse": 0.4335,
+        "skill_vs_persistence": -0.1623,
+        "storm_events": 2.0
+      },
+      "combined": {
+        "alarms": 43.0,
+        "brier": 0.0958,
+        "detection_rate": 0.6333,
+        "false_alarm_rate": 0.0139,
+        "lead_time": 5.1,
+        "missed_storms": 0.4,
+        "rmse": 0.3094,
+        "skill_vs_persistence": 0.4077,
+        "storm_events": 2.0
+      },
+      "oracle": {
+        "alarms": 75.2,
+        "brier": 0.0394,
+        "detection_rate": 1.0,
+        "false_alarm_rate": 0.0674,
+        "lead_time": 12.0,
+        "missed_storms": 0.0,
+        "rmse": 0.1984,
+        "skill_vs_persistence": 0.7562,
+        "storm_events": 2.0
+      },
+      "persistence": {
+        "alarms": 41.8,
+        "brier": 0.1617,
+        "detection_rate": 0.46,
+        "false_alarm_rate": 0.0763,
+        "lead_time": null,
+        "missed_storms": 2.0,
+        "rmse": 0.4021,
+        "skill_vs_persistence": 0.0,
+        "storm_events": 2.0
+      },
+      "tendency": {
+        "alarms": 37.8,
+        "brier": 0.1025,
+        "detection_rate": 0.5553,
+        "false_alarm_rate": 0.0127,
+        "lead_time": 7.7,
+        "missed_storms": 0.2,
+        "rmse": 0.3195,
+        "skill_vs_persistence": 0.367,
+        "storm_events": 2.0
+      }
+    },
+    "slow_build": {
+      "absolute": {
+        "alarms": 65.6,
+        "brier": 0.0873,
+        "detection_rate": 1.0,
+        "false_alarm_rate": 0.1292,
+        "lead_time": 12.0,
+        "missed_storms": 0.0,
+        "rmse": 0.2953,
+        "skill_vs_persistence": -0.1022,
+        "storm_events": 1.0
+      },
+      "combined": {
+        "alarms": 39.0,
+        "brier": 0.0746,
+        "detection_rate": 0.705,
+        "false_alarm_rate": 0.0513,
+        "lead_time": 9.0,
+        "missed_storms": 0.0,
+        "rmse": 0.2731,
+        "skill_vs_persistence": 0.0568,
+        "storm_events": 1.0
+      },
+      "oracle": {
+        "alarms": 63.4,
+        "brier": 0.0501,
+        "detection_rate": 1.0,
+        "false_alarm_rate": 0.117,
+        "lead_time": 12.0,
+        "missed_storms": 0.0,
+        "rmse": 0.2239,
+        "skill_vs_persistence": 0.3659,
+        "storm_events": 1.0
+      },
+      "persistence": {
+        "alarms": 35.2,
+        "brier": 0.0791,
+        "detection_rate": 0.6444,
+        "false_alarm_rate": 0.0434,
+        "lead_time": null,
+        "missed_storms": 1.0,
+        "rmse": 0.2813,
+        "skill_vs_persistence": 0.0,
+        "storm_events": 1.0
+      },
+      "tendency": {
+        "alarms": 20.8,
+        "brier": 0.1371,
+        "detection_rate": 0.1833,
+        "false_alarm_rate": 0.0735,
+        "lead_time": 7.5,
+        "missed_storms": 0.6,
+        "rmse": 0.3699,
+        "skill_vs_persistence": -0.7332,
+        "storm_events": 1.0
+      }
+    },
+    "stable": {
+      "absolute": {
+        "alarms": 0.0,
+        "brier": 0.0,
+        "detection_rate": null,
+        "false_alarm_rate": 0.0,
+        "lead_time": null,
+        "missed_storms": 0.0,
+        "rmse": 0.0038,
+        "skill_vs_persistence": 0.999,
+        "storm_events": 0.0
+      },
+      "combined": {
+        "alarms": 0.0,
+        "brier": 0.0086,
+        "detection_rate": null,
+        "false_alarm_rate": 0.0,
+        "lead_time": null,
+        "missed_storms": 0.0,
+        "rmse": 0.0927,
+        "skill_vs_persistence": 0.4039,
+        "storm_events": 0.0
+      },
+      "oracle": {
+        "alarms": 0.0,
+        "brier": 0.0004,
+        "detection_rate": null,
+        "false_alarm_rate": 0.0,
+        "lead_time": null,
+        "missed_storms": 0.0,
+        "rmse": 0.02,
+        "skill_vs_persistence": 0.9723,
+        "storm_events": 0.0
+      },
+      "persistence": {
+        "alarms": 0.0,
+        "brier": 0.0144,
+        "detection_rate": null,
+        "false_alarm_rate": 0.0,
+        "lead_time": null,
+        "missed_storms": 0.0,
+        "rmse": 0.1201,
+        "skill_vs_persistence": 0.0,
+        "storm_events": 0.0
+      },
+      "tendency": {
+        "alarms": 0.0,
+        "brier": 0.0232,
+        "detection_rate": null,
+        "false_alarm_rate": 0.0,
+        "lead_time": null,
+        "missed_storms": 0.0,
+        "rmse": 0.1522,
+        "skill_vs_persistence": -0.605,
+        "storm_events": 0.0
+      }
+    }
+  },
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ]
+}
