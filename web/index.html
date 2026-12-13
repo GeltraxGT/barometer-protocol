@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barometer Protocol — the falling glass, measured</title>
+<meta name="description" content="A labelled in-browser simulation: tendency versus absolute pressure as a storm forecast, on one seeded trace.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="loading" id="loading" role="status">
+  <span class="loading-ring" aria-hidden="true"></span>
+  <span>Calibrating the aneroid — building the seeded trace…</span>
+</div>
+<noscript><style>.loading{display:none}</style>
+  <p class="noscript">This demo is an in-browser simulation and needs JavaScript to run the instrument. The protocol notes live in the repository README and CONTRACT.md.</p>
+</noscript>
+
+<header class="masthead">
+  <p class="kicker">Barometer Protocol · Slice C demo</p>
+  <h1>The falling glass, measured.</h1>
+  <p class="lede">Sailors read the <em>tendency</em> — how fast the glass falls — not just where the
+  needle sits. This instrument tests that instinct: five alarm policies, one seeded pressure
+  trace, and an honest count of warnings, false alarms, and storms nobody saw coming.</p>
+  <p class="sim-label"><strong>Labelled simulation.</strong> Everything below runs in your browser
+  from a fixed seed. No live weather, no network, no external resources. The true regime is
+  shown for teaching; the instrument itself only sees lagged, noisy pressure.</p>
+</header>
+
+<main>
+  <section class="instrument" aria-label="Barometer instrument">
+    <div class="dial-card">
+      <svg id="dial" viewBox="0 0 360 300" role="img"
+           aria-label="Aneroid barometer dial. Needle position is also given in words beside the dial.">
+        <circle cx="180" cy="168" r="152" class="dial-rim"></circle>
+        <circle cx="180" cy="168" r="140" class="dial-face"></circle>
+        <g id="dial-ticks"></g>
+        <g id="dial-words"></g>
+        <g id="needle">
+          <polygon points="180,52 186,168 180,196 174,168" class="needle-body"></polygon>
+          <circle cx="180" cy="168" r="11" class="needle-hub"></circle>
+          <circle cx="180" cy="168" r="4" class="needle-pin"></circle>
+        </g>
+        <text x="180" y="252" class="dial-brand">ANEROID · hPa</text>
+        <text x="180" y="270" class="dial-sub">seeded simulation — not weather</text>
+      </svg>
+      <div class="readout">
+        <p class="readout-pressure"><span id="pressure-value">—</span> <span class="unit">hPa</span></p>
+        <p class="readout-word" id="pressure-word">Calibrating…</p>
+        <p class="tendency">
+          <span id="tendency-arrow" aria-hidden="true">→</span>
+          <span id="tendency-text">tendency —</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="trace-card">
+      <div class="trace-head">
+        <h2>Pressure trace</h2>
+        <p>Shaded bands are true storm hours — the instrument cannot see them.
+           Ticks along the top are alarms from the selected policy.</p>
+      </div>
+      <canvas id="trace" width="720" height="300"
+              aria-label="Chart of observed pressure over time. The same information is given in words in the status line below."></canvas>
+      <p class="status" id="status">Calibrating…</p>
+      <p class="counters" id="counters">Counters will appear once the trace is built.</p>
+      <p class="sr-only" role="status" id="live-status"></p>
+
+      <div class="controls">
+        <button type="button" id="play" aria-pressed="false">▶ Play</button>
+        <button type="button" id="step">Step +1 hour</button>
+        <button type="button" id="restart">Restart</button>
+        <label class="scrub">Hour
+          <input type="range" id="scrub" min="0" max="239" value="0" step="1">
+          <span id="hour-label">0 / 240</span>
+        </label>
+        <label class="scenario">Scenario
+          <select id="scenario">
+            <option value="regime_shift" selected>Regime shift — a storm builds</option>
+            <option value="stable">Stable — nothing happens</option>
+            <option value="false_alarm">False alarm — glass falls, no storm</option>
+            <option value="slow_build">Slow build — days of falling glass</option>
+            <option value="noisy">Noisy — a jittery instrument</option>
+            <option value="abrupt_storm">Abrupt storm — no warning signs</option>
+          </select>
+        </label>
+      </div>
+      <p class="keys">Keyboard: <kbd>Space</kbd> play / pause · <kbd>←</kbd> <kbd>→</kbd> scrub ·
+      <kbd>R</kbd> restart · <kbd>1</kbd>–<kbd>5</kbd> choose policy.
+      <span id="motion-note"></span></p>
+    </div>
+  </section>
+
+  <section class="policies" aria-label="Alarm policies">
+    <h2>Five policies, the same seeded trace</h2>
+    <p>Switching policy never redraws the weather. The trace, the seed, and the storm hours stay
+    identical — only the alarm rule changes, so the counters are a fair fight.</p>
+    <fieldset id="policy-group">
+      <legend class="sr-only">Alarm policy</legend>
+      <label><input type="radio" name="policy" value="persistence">
+        <span><strong>1 · Persistence</strong> — alarm only once it is already storming.
+        Knows the current load, assumes it persists. Zero lead time by construction.</span></label>
+      <label><input type="radio" name="policy" value="absolute">
+        <span><strong>2 · Absolute threshold</strong> — alarm when the glass reads below
+        1004&nbsp;hPa, however it got there.</span></label>
+      <label><input type="radio" name="policy" value="tendency">
+        <span><strong>3 · Tendency</strong> — alarm when pressure falls more than
+        3.5&nbsp;hPa in six hours, wherever the needle sits. The sailor's rule.</span></label>
+      <label><input type="radio" name="policy" value="combined" checked>
+        <span><strong>4 · Combined</strong> — alarm when the glass is low <em>and</em> falling
+        (below 1012&nbsp;hPa and dropping over 2&nbsp;hPa in six hours), or very low
+        (below 998&nbsp;hPa) outright.</span></label>
+      <label><input type="radio" name="policy" value="oracle">
+        <span><strong>5 · Oracle regime</strong> — peeks at the hidden true regime and alarms
+        while a storm builds or rages. Cheating; an upper bound, not a forecast.</span></label>
+    </fieldset>
+
+    <h3>Full-trace scoreboard <span class="score-note">(same trace for every row)</span></h3>
+    <div class="table-wrap">
+      <table id="scoreboard">
+        <thead><tr>
+          <th scope="col">Policy</th><th scope="col">Alarms raised</th>
+          <th scope="col">False alarms</th><th scope="col">Storm hours warned</th>
+          <th scope="col">Storm hours missed</th><th scope="col">First warning lead (within 24 h)</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="verdict" id="verdict"></p>
+    <p class="fineprint">How counting works: an alarm is <em>useful</em> if a storm hour falls
+    within the next eight hours (or is already happening); otherwise it is a false alarm.
+    Lead time only counts warnings sounded within 24 hours before the first storm hour, so a lucky cry days earlier earns no credit. A storm hour is <em>warned</em> if any alarm sounded in the eight hours up to and including
+    it. The observed pressure lags the true pressure (aneroid lag) and carries instrument noise,
+    so every rule is reading yesterday's weather through frosted glass. Try the false-alarm
+    scenario to watch tendency cry wolf, and the abrupt storm to watch every honest policy fail.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Barometer Protocol — a research toy about pressure forecasting: tendency vs absolute,
+  aneroid lag, false alarms. Simulation only; do not navigate by it.</p>
+</footer>
+
+<script src="barometer.js"></script>
+</body>
+</html>
